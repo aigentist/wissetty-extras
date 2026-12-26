@@ -32,7 +32,9 @@ A skill is a guide for one kind of task: a directory with a `SKILL.md` and, when
 | Skill | What it does | Needs |
 | --- | --- | --- |
 | [`create-github-issue`](skills/create-github-issue/SKILL.md) | Creates a GitHub issue from the templates and labels of the repository | `gh` |
+| [`fix-bug`](skills/fix-bug/SKILL.md) | Records a reported bug, finds the cause and fixes it with a test. Stops earlier when you only want it recorded or analysed | nothing |
 | [`github-pr-comments`](skills/github-pr-comments/SKILL.md) | Works through the open review comments of a pull request | Bash, `gh`, `jq` |
+| [`proof-of-concept`](skills/proof-of-concept/SKILL.md) | Plans and runs a time-limited experiment that answers one question, and reports the result with a recommendation | nothing |
 | [`resolve-conflicts`](skills/resolve-conflicts/SKILL.md) | Plans the resolution of merge conflicts, carries it out and checks it | Bash |
 | [`resolve-fixme`](skills/resolve-fixme/SKILL.md) | Finds the `FIXME` comments and does the work they describe | Bash, `python3` |
 
@@ -90,4 +92,4 @@ The [customization guide](https://github.com/aigent-ist/wissetty/blob/main/docs/
 
 ## License
 
-[Apache License 2.0](LICENSE). The four skills are based on ForgeCode, see [NOTICE](NOTICE).
+[Apache License 2.0](LICENSE). The skills `create-github-issue`, `github-pr-comments`, `resolve-conflicts` and `resolve-fixme` are based on ForgeCode, see [NOTICE](NOTICE).
