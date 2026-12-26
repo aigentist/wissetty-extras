@@ -1,0 +1,14 @@
+Wissetty skills
+Copyright 2026 Dariusz Kowalski and Wissetty contributors
+
+The skills create-github-issue, github-pr-comments, resolve-conflicts and
+resolve-fixme are based on ForgeCode (https://github.com/tailcallhq/forgecode)
+by tailcallhq contributors.
+Original work Copyright 2025 Tailcall.
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+The original work has been modified. The changes are recorded in the git
+history of this repository and of https://github.com/aigent-ist/wissetty.
+
+"ForgeCode" is used only to describe the origin of this work. Wissetty is an
+independent project and is not endorsed by the original authors.
