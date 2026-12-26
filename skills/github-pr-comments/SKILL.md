@@ -5,16 +5,21 @@ description: >
   "resolve review comments", "address PR feedback", "fix PR comments", or
   "work through review comments". Fetches every inline comment with its
   surrounding code context, then applies each change systematically.
+license: Apache-2.0
 ---
 
 # Resolve Code Review Comments
 
+Paths such as `scripts/pr-comments.sh` are relative to the directory of this file. Run the commands from the root of your project and replace `<skill-dir>` with the path of that directory.
+
+The script needs `gh`, signed in to GitHub, and `jq`.
+
 ## 1. Fetch all comments
 
-Run the bundled script to get every inline comment with its diff hunk:
+Run the bundled script to get every open inline comment with its diff hunk. It leaves out resolved and outdated threads:
 
 ```bash
-bash .wissetty/skills/github-pr-comments/scripts/pr-comments.sh [PR_NUMBER]
+bash "<skill-dir>/scripts/pr-comments.sh" [PR_NUMBER]
 ```
 
 Omit `PR_NUMBER` to use the current branch's PR.
@@ -47,10 +52,6 @@ matches the project's conventions and state the assumption clearly.
 
 ## 4. Verify
 
-After all comments are addressed, run:
-
-```bash
-cargo check && cargo nextest run
-```
+After all comments are addressed, run the checks and tests of the project. Look for the commands in `AGENTS.md`, `CONTRIBUTING.md`, the README or the CI configuration.
 
 Fix any errors before marking the task complete.

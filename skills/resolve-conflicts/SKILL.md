@@ -1,11 +1,14 @@
 ---
 name: resolve-conflicts
 description: Use this skill immediately when the user mentions merge conflicts that need to be resolved. Do not attempt to resolve conflicts directly - invoke this skill first. This skill specializes in providing a structured framework for merging imports, tests, lock files (regeneration), configuration files, and handling deleted-but-modified files with backup and analysis.
+license: Apache-2.0
 ---
 
 # Git Conflict Resolution
 
 Resolve Git merge conflicts by intelligently combining changes from both branches while preserving the intent of both changes. This skill follows a plan-first approach: assess conflicts, create a detailed resolution plan, get approval, then execute.
+
+Paths such as `scripts/validate-conflicts.sh` are relative to the directory of this file. Run the commands from the root of your project and replace `<skill-dir>` with the path of that directory.
 
 ## Core Principles
 
@@ -106,7 +109,7 @@ Based on the assessment, create a structured plan before resolving any conflicts
 If there are deleted-but-modified files (status: DU, UD, DD, UA, AU):
 
 ```bash
-.wissetty/skills/resolve-conflicts/scripts/handle-deleted-modified.sh
+bash "<skill-dir>/scripts/handle-deleted-modified.sh"
 ```
 
 This script will:
@@ -222,11 +225,11 @@ Read `references/patterns.md` section "Test Conflicts" for detailed examples.
 
    ```bash
    # Package manager lock files
-   cargo update                       # for Cargo.lock
+   cargo check                        # for Cargo.lock
    npm install                        # for package-lock.json
    yarn install                       # for yarn.lock
    bundle install                     # for Gemfile.lock
-   poetry lock --no-update            # for poetry.lock
+   poetry lock                        # for poetry.lock (before Poetry 2: poetry lock --no-update)
 
    # Code generation
    protoc ...                         # for protobuf files
@@ -238,6 +241,8 @@ Read `references/patterns.md` section "Test Conflicts" for detailed examples.
    npm run build                      # for compiled/bundled assets
    cargo build                        # for Rust build artifacts
    ```
+
+   Use a command that keeps the other locked versions. `cargo update`, for example, updates every dependency.
 
 4. **Stage the regenerated file**:
    ```bash
@@ -305,7 +310,7 @@ Read `references/patterns.md` section "Code Logic Conflicts" for detailed exampl
 After completing all resolution phases in your plan, validate that all conflicts are resolved:
 
 ```bash
-.wissetty/skills/resolve-conflicts/scripts/validate-conflicts.sh
+bash "<skill-dir>/scripts/validate-conflicts.sh"
 ```
 
 This script checks for:
@@ -356,9 +361,7 @@ Key decisions:
 - Merged imports from both branches
 - Combined test cases
 - Regenerated lock files
-- [other significant decisions from plan]
-
-Co-Authored-By: Wissetty <noreply@wissetty.dev>"
+- [other significant decisions from plan]"
 ```
 
 ## Decision Tracking

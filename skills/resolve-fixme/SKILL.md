@@ -1,9 +1,12 @@
 ---
 name: resolve-fixme
-description: Find all FIXME comments across the codebase and fully implement the work they describe. Use when the user asks to fix, resolve, or address FIXME comments, or when running the "fixme" command. Runs a discovery script to find every FIXME, expands multiline comment blocks, groups related FIXMEs across files into a single implementation task, completes the full underlying code changes, removes the FIXME comments only after the work is done, and verifies that no FIXMEs remain.
+description: Find all FIXME comments across the codebase and fully implement the work they describe. Use when the user asks to fix, resolve, or address FIXME comments. Runs a discovery script to find every FIXME, expands multiline comment blocks, groups related FIXMEs across files into a single implementation task, completes the full underlying code changes, removes the FIXME comments only after the work is done, and verifies that no FIXMEs remain.
+license: Apache-2.0
 ---
 
 # Resolve FIXME Comments
+
+Paths such as `scripts/find-fixme.sh` are relative to the directory of this file. Run the commands from the root of your project and replace `<skill-dir>` with the path of that directory.
 
 ## Workflow
 
@@ -12,13 +15,13 @@ description: Find all FIXME comments across the codebase and fully implement the
 Execute the script from the repository root to collect all FIXMEs with context:
 
 ```
-bash .wissetty/skills/resolve-fixme/scripts/find-fixme.sh [PATH]
+bash "<skill-dir>/scripts/find-fixme.sh" [PATH]
 ```
 
 - `PATH` is optional; omit it to search the entire working directory.
 - The script prints each FIXME with **2 lines of context before** and **5 lines after**, along with the exact file path and line number.
 - Skips `.git/`, `target/`, `node_modules/`, and `vendor/`.
-- Requires either `rg` (ripgrep) or `grep` + `python3`.
+- Requires `python3`, and uses `rg` (ripgrep) when it is installed, otherwise `grep`.
 
 ### 2. Expand each FIXME into its full instruction
 
@@ -88,16 +91,12 @@ If the FIXME implies a larger refactor, do the refactor. If it requires creating
 
 After resolving all FIXMEs:
 
-1. Run the project's standard verification step:
-
-```sh
-cargo insta test --accept
-```
+1. Run the checks and tests of the project. Look for the commands in `AGENTS.md`, `CONTRIBUTING.md`, the README or the CI configuration.
 
 2. Re-run the discovery script:
 
 ```sh
-bash .wissetty/skills/resolve-fixme/scripts/find-fixme.sh [PATH]
+bash "<skill-dir>/scripts/find-fixme.sh" [PATH]
 ```
 
 3. Confirm that no FIXME comments remain in the targeted scope.

@@ -22,7 +22,7 @@ This file provides a complete example of a merge resolution plan for a typical c
 **Action Items**:
 
 - [ ] Choose either version temporarily
-- [ ] Run `cargo update` to regenerate
+- [ ] Run `cargo check` to regenerate
 - [ ] Stage the regenerated file
 
 #### 2. `src/utils/helpers.rs` (deleted in incoming, modified in current)

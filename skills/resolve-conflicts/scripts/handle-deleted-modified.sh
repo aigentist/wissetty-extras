@@ -11,13 +11,14 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m'
 
-BACKUP_DIR=".git/conflict-backups/$(date +%Y%m%d-%H%M%S)"
-
 # Check if we're in a git repository
 if ! git rev-parse --git-dir > /dev/null 2>&1; then
     echo -e "${RED}Error: Not a git repository${NC}" >&2
     exit 1
 fi
+
+# In a worktree .git is a file, so ask git where the directory is
+BACKUP_DIR="$(git rev-parse --git-path conflict-backups)/$(date +%Y%m%d-%H%M%S)"
 
 # Find files with delete/modify conflicts
 find_deleted_modified() {
@@ -180,4 +181,4 @@ echo "Next steps:"
 echo "  1. Review backups: ls -la $BACKUP_DIR"
 echo "  2. Read summary: cat $summary_file"
 echo "  3. Integrate changes manually into appropriate files"
-echo "  4. Run validation: .wissetty/skills/resolve-conflicts/scripts/validate-conflicts.sh"
+echo "  4. Run validation: $(dirname "$0")/validate-conflicts.sh"

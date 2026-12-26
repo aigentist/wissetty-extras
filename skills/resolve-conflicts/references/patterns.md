@@ -141,7 +141,7 @@ Lock files (Cargo.lock, package-lock.json, yarn.lock, etc.) should be regenerate
 ```bash
 # For Cargo.lock
 git checkout --theirs Cargo.lock  # or --ours, either works
-cargo update  # or cargo build
+cargo check  # not cargo update, which updates every dependency
 
 # For package-lock.json
 git checkout --theirs package-lock.json
@@ -157,13 +157,13 @@ bundle install
 
 # For poetry.lock
 git checkout --theirs poetry.lock
-poetry lock --no-update
+poetry lock  # before Poetry 2: poetry lock --no-update
 ```
 
 **Key principles:**
 - Always regenerate, never manually merge
 - Choose either version (--ours or --theirs), doesn't matter
-- Run the package manager's update/install command
+- Run the package manager's install command, which keeps the other locked versions
 - The result will include dependencies from both branches
 
 **One-line explanation example**: "Regenerating lock file with package manager to include dependencies from both branches."
