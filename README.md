@@ -1,6 +1,33 @@
-# Wissetty skills
+# Wissetty extras
 
-Skills for [Wissetty](https://github.com/aigent-ist/wissetty) that are useful in any project. A skill is a guide for one kind of task: a directory with a `SKILL.md` and, when needed, scripts and reference files. The agent loads it when a task needs it.
+Agents, commands and skills for [Wissetty](https://github.com/aigent-ist/wissetty) that are useful in any project. They are Markdown files: read them, copy the ones you want and change them as you like.
+
+## Agents
+
+An agent has its own instructions and its own tools. Use one with `wissetty --agent reviewer`, or let the `wissetty` agent hand it a part of the work.
+
+| Agent | What it does | Changes files |
+| --- | --- | --- |
+| [`reviewer`](agents/reviewer.md) | Reviews changes and reports problems by severity, with file and line | no, it can only search and read |
+| [`test-writer`](agents/test-writer.md) | Writes tests in the style of the project and runs them | tests only, see below |
+
+`reviewer` cannot run Git, so it needs a diff. The command `review` takes care of that.
+
+`test-writer` is told not to change the code under test. This is an instruction and not a boundary: its tools can write any file and run any command.
+
+## Commands
+
+A command is a saved prompt. Type `/review` in the interactive mode, `:review` in ZSH, or run `wissetty cmd execute review`.
+
+| Command | What it does | Text after the name |
+| --- | --- | --- |
+| [`check`](commands/check.md) | Runs the project's own formatter, linter and tests, and fixes what they report | what to limit it to, for example `only the docs` |
+| [`review`](commands/review.md) | Reviews changes without touching the project. Uses the agent `reviewer` if it is installed | what to review, for example a commit or a branch. Without it: the uncommitted changes, or else the current branch |
+| [`fixme`](commands/fixme.md) | Does the work that `FIXME` comments describe. Needs the skill `resolve-fixme` | a path that selects the comments |
+
+## Skills
+
+A skill is a guide for one kind of task: a directory with a `SKILL.md` and, when needed, scripts and reference files. The agent loads it when a task needs it.
 
 | Skill | What it does | Needs |
 | --- | --- | --- |
@@ -13,33 +40,54 @@ Wissetty already has built-in skills for writing skills, agents, commands, plans
 
 ## Install
 
-With [`npx skills`](https://github.com/vercel-labs/skills), for all your projects:
+These files tell the agent what to do on your machine, and some skills bring scripts. Read them before you install them.
+
+### Agents and commands
+
+Copy them to the data directory of Wissetty to use them in all your projects. It is usually `~/.wissetty`; [Find your configuration](https://github.com/aigent-ist/wissetty/blob/main/docs/configuration.md#find-your-configuration) says how to check.
 
 ```bash
-npx skills add aigent-ist/skills -g
+git clone https://github.com/aigent-ist/wissetty-extras.git
+mkdir -p ~/.wissetty/agents ~/.wissetty/commands
+cp -i wissetty-extras/agents/*.md ~/.wissetty/agents/
+cp -i wissetty-extras/commands/*.md ~/.wissetty/commands/
+```
+
+`cp -i` asks before it replaces a file. For one project, copy to `.wissetty/agents/` and `.wissetty/commands/` in that project instead.
+
+`wissetty agent list` and `wissetty cmd list --custom` show whether they are there.
+
+### Skills
+
+With [`npx skills`](https://github.com/vercel-labs/skills), for all your projects. It installs skills only, no agents or commands:
+
+```bash
+npx skills add aigent-ist/wissetty-extras -g
 ```
 
 Leave out `-g` to install into the current project only.
 
-Without Node.js, copy the skills you want:
+Without Node.js, copy the skills you want from the clone:
 
 ```bash
-git clone https://github.com/aigent-ist/skills.git wissetty-skills
 mkdir -p ~/.agents/skills
-cp -R wissetty-skills/skills/resolve-conflicts ~/.agents/skills/
+cp -R wissetty-extras/skills/resolve-conflicts ~/.agents/skills/
 ```
 
 For one project, copy to `.agents/skills/` or `.wissetty/skills/` in that project instead.
 
-Skills tell the agent what to do on your machine, and some bring scripts. Read a skill before you install it.
-
 ## Contribute
 
-- Put a skill in `skills/<name>/SKILL.md`. The directory name and the `name` in the file are the same.
+- Put an agent in `agents/<id>.md`, a command in `commands/<name>.md` and a skill in `skills/<name>/SKILL.md`. The name in the file and the name of the file or directory are the same.
+- Add it to the table in this README.
 - Keep it independent of one project: no commands or paths that only work in one repository.
-- Refer to scripts and reference files relative to the directory of the skill.
+- Give an agent only the tools it needs, and no `provider` or `model`, so that it uses the model the user has chosen.
+- Refer to scripts and reference files of a skill relative to its directory.
+- Run `python3 scripts/check.py`, which needs [PyYAML](https://pypi.org/project/PyYAML/). It also runs for every pull request.
 - Sign off your commits (`git commit -s`), as in the [application repository](https://github.com/aigent-ist/wissetty/blob/main/CONTRIBUTING.md).
+
+The [customization guide](https://github.com/aigent-ist/wissetty/blob/main/docs/customization.md) describes all fields of agents, commands and skills.
 
 ## License
 
-[Apache License 2.0](LICENSE). The first four skills are based on ForgeCode, see [NOTICE](NOTICE).
+[Apache License 2.0](LICENSE). The four skills are based on ForgeCode, see [NOTICE](NOTICE).
