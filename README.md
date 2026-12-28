@@ -1,6 +1,6 @@
 # Wissetty extras
 
-Agents, commands and skills for [Wissetty](https://github.com/aigent-ist/wissetty) that are useful in any project. They are Markdown files: read them, copy the ones you want and change them as you like.
+Agents, commands and skills for [Wissetty](https://github.com/aigentist/wissetty) that are useful in any project. They are Markdown files: read them, copy the ones you want and change them as you like.
 
 ## Agents
 
@@ -46,10 +46,10 @@ These files tell the agent what to do on your machine, and some skills bring scr
 
 ### Agents and commands
 
-Copy them to the data directory of Wissetty to use them in all your projects. It is usually `~/.wissetty`; [Find your configuration](https://github.com/aigent-ist/wissetty/blob/main/docs/configuration.md#find-your-configuration) says how to check.
+Copy them to the data directory of Wissetty to use them in all your projects. It is usually `~/.wissetty`; [Find your configuration](https://github.com/aigentist/wissetty/blob/main/docs/configuration.md#find-your-configuration) says how to check.
 
 ```bash
-git clone https://github.com/aigent-ist/wissetty-extras.git
+git clone https://github.com/aigentist/wissetty-extras.git
 mkdir -p ~/.wissetty/agents ~/.wissetty/commands
 cp -i wissetty-extras/agents/*.md ~/.wissetty/agents/
 cp -i wissetty-extras/commands/*.md ~/.wissetty/commands/
@@ -64,7 +64,7 @@ cp -i wissetty-extras/commands/*.md ~/.wissetty/commands/
 With [`npx skills`](https://github.com/vercel-labs/skills), for all your projects. It installs skills only, no agents or commands:
 
 ```bash
-npx skills add aigent-ist/wissetty-extras -g
+npx skills add aigentist/wissetty-extras -g
 ```
 
 Leave out `-g` to install into the current project only.
@@ -86,9 +86,9 @@ For one project, copy to `.agents/skills/` or `.wissetty/skills/` in that projec
 - Give an agent only the tools it needs, and no `provider` or `model`, so that it uses the model the user has chosen.
 - Refer to scripts and reference files of a skill relative to its directory.
 - Run `python3 scripts/check.py`, which needs [PyYAML](https://pypi.org/project/PyYAML/). It also runs for every pull request.
-- Sign off your commits (`git commit -s`), as in the [application repository](https://github.com/aigent-ist/wissetty/blob/main/CONTRIBUTING.md).
+- Sign off your commits (`git commit -s`), as in the [application repository](https://github.com/aigentist/wissetty/blob/main/CONTRIBUTING.md).
 
-The [customization guide](https://github.com/aigent-ist/wissetty/blob/main/docs/customization.md) describes all fields of agents, commands and skills.
+The [customization guide](https://github.com/aigentist/wissetty/blob/main/docs/customization.md) describes all fields of agents, commands and skills.
 
 ## License
 

@@ -5,7 +5,7 @@ description: Do the work that the FIXME comments describe, in the whole project 
 
 Do the work that the `FIXME` comments in this project describe, with the skill `resolve-fixme`.
 
-If this skill is not available to you, do not start. Say that it can be installed for all projects with `npx skills add aigent-ist/wissetty-extras --skill resolve-fixme -g`, or copied as https://github.com/aigent-ist/wissetty-extras describes, and stop.
+If this skill is not available to you, do not start. Say that it can be installed for all projects with `npx skills add aigentist/wissetty-extras --skill resolve-fixme -g`, or copied as https://github.com/aigentist/wissetty-extras describes, and stop.
 
 {{#if parameters}}Work on the comments selected by: {{parameters}}
 
