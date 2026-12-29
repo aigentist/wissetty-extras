@@ -92,11 +92,11 @@ For one project, copy to `.agents/skills/` or `.wissetty/skills/` in that projec
 - Run `python3 scripts/check.py`, which needs [PyYAML](https://pypi.org/project/PyYAML/). It also runs for every pull request.
 - Sign off your commits (`git commit -s`), as in the [application repository](https://github.com/aigentist/wissetty/blob/main/CONTRIBUTING.md).
 
-For an integration with an external tool:
+For an integration with an external tool, the skill [`add-integration`](.wissetty/skills/add-integration/SKILL.md) guides an agent through the work. Wissetty finds it in a clone of this repository; ask another agent to read the file.
 
 - Put it in `integrations/<tool>/`, with a `README.md` and the configuration as `mcp.json`, `hooks.json` or both. Add it to the table in [`integrations/README.md`](integrations/README.md).
 - Run it with Wissetty yourself. The page names both versions and the date.
-- Use the same sections as the [other pages](integrations/playwright/README.md): what it does, install, configure, check that it works, security and data, turn it off.
+- Use the same sections in the same order as the [other pages](integrations/playwright/README.md): what it does, install, configure, check that it works, security and data, turn it off.
 - Say that the tool is a separate project, and link to it. Do not add its code.
 - Never add credentials. The `headers` of an MCP server can use `{{env.NAME}}`.
 - Say under "Security and data" what the tool can access and what it sends where. The commands of a hook run without a question, and an MCP server is someone else's program or service.

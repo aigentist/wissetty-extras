@@ -18,6 +18,11 @@ TOOLS = {
     "fetch", "skill", "plan", "todo_write", "todo_read", "task", "mcp_*",
 }  # fmt: skip
 
+# The sections of every page in integrations/, in this order.
+SECTIONS = [
+    "What it does", "Install", "Configure", "Check that it works", "Security and data", "Turn it off",
+]  # fmt: skip
+
 
 class Loader(yaml.SafeLoader):
     """Refuses duplicate fields, as Wissetty does. PyYAML keeps the last one."""
@@ -83,6 +88,23 @@ def check_entry(path, expected_name, required, allowed=None):
                     yield f"unknown tool `{tool}`; if Wissetty has it, add it to scripts/check.py"
 
 
+def check_integration(directory):
+    """Yield the problems of the page and the configuration of one integration."""
+    if not any((directory / name).is_file() for name in ("mcp.json", "hooks.json")):
+        yield "has no `mcp.json` or `hooks.json` next to it"
+    page = (directory / "README.md").read_text(encoding="utf-8")
+    # A `#` in a code block is a comment, not a heading.
+    prose = re.sub(r"^```.*?^```", "(code)", page, flags=re.DOTALL | re.MULTILINE)
+    intro, *parts = re.split(r"^## +(.+?) *$", prose, flags=re.MULTILINE)
+    if not re.search(r"^Tested on \d{4}-\d{2}-\d{2} with .*\bWissetty\b", intro, re.MULTILINE):
+        yield "needs `Tested on <YYYY-MM-DD> with …` before the first section, with Wissetty"
+    if parts[::2] != SECTIONS:
+        yield f"must have exactly these sections in this order: {', '.join(SECTIONS)}"
+    for title, text in zip(parts[::2], parts[1::2]):
+        if not text.strip():
+            yield f"the section `{title}` is empty"
+
+
 def relative_links(path):
     """Return the links of a Markdown file to other files, without anchors."""
     return {
@@ -118,15 +140,24 @@ def check(root):
         integrations.append(page)
         if not page.is_file():
             yield page, "is missing"
+        else:
+            for problem in check_integration(directory):
+                yield page, problem
         for path in sorted(directory.rglob("*.json")):
             try:
                 json.loads(path.read_bytes())
             except ValueError as error:
                 yield path, f"invalid JSON: {error}"
 
+    table = root / "integrations" / "README.md"
+    for row in re.findall(r"^\|(.*)\|[ \t]*$", table.read_text(encoding="utf-8"), re.MULTILINE):
+        cells = [cell.strip() for cell in row.split("|")]
+        if len(cells) != 5 or not all(cells):
+            yield table, f"the row `{cells[0]}` must have 5 columns that are not empty"
+
     for readme, listed in (
         (root / "README.md", entries),
-        (root / "integrations" / "README.md", integrations),
+        (table, integrations),
     ):
         links = relative_links(readme)
         for link in sorted(links):
