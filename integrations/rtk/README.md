@@ -18,6 +18,13 @@ Follow the [installation guide of RTK](https://github.com/rtk-ai/rtk/blob/master
 
 Copy [`hooks.json`](hooks.json) to `~/.wissetty/hooks.json`. If you already have this file, add only the object with `"matcher": "shell"` to its `PreToolUse` list. Your other hooks still see the original command.
 
+RTK 0.49.0 leaves out the content of `git diff` and `git show`, because Wissetty turns on the colours of Git ([rtk#3842](https://github.com/rtk-ai/rtk/issues/3842)). The agent then sees only the list of files. This is fixed in RTK, but not released yet. Until then, exclude both commands in the configuration of RTK, `~/.config/rtk/config.toml` on Linux:
+
+```toml
+[hooks]
+exclude_commands = ["git diff", "git show"]
+```
+
 RTK can hide something the agent needs. Tell the agent how to get the full output, in the `AGENTS.md` of your project:
 
 ```markdown
