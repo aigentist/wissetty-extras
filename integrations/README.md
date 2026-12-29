@@ -7,6 +7,6 @@ These tools are separate projects with their own licenses. Wissetty does not con
 | Integration | Purpose | Through | Needs | Tested with |
 | --- | --- | --- | --- | --- |
 | [Playwright MCP](playwright/README.md) | Lets the agent open and use web pages in a browser | MCP server | Node.js 20 or later | Wissetty 1.0.0, Playwright MCP 0.0.88 |
-| [RTK](rtk/README.md) | Shortens the output of shell commands to save tokens | Hook | `rtk` | Development build of Wissetty, RTK 0.49.0. Not with Wissetty 1.0.0 |
+| [RTK](rtk/README.md) | Shortens the output of shell commands to save tokens | Hook | `rtk` | Wissetty 1.1.0, RTK 1.4.0. Not with Wissetty 1.0.0 |
 
 To add one, see [Contribute](../README.md#contribute).
