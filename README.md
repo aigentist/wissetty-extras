@@ -1,6 +1,6 @@
 # Wissetty extras
 
-Agents, commands and skills for [Wissetty](https://github.com/aigentist/wissetty) that are useful in any project. They are Markdown files: read them, copy the ones you want and change them as you like.
+Agents, commands and skills for [Wissetty](https://github.com/aigentist/wissetty) that are useful in any project. They are Markdown files: read them, copy the ones you want and change them as you like. There are also guides for using [external tools](#integrations) with Wissetty.
 
 ## Agents
 
@@ -39,6 +39,10 @@ A skill is a guide for one kind of task: a directory with a `SKILL.md` and, when
 | [`resolve-fixme`](skills/resolve-fixme/SKILL.md) | Finds the `FIXME` comments and does the work they describe | Bash, `python3` |
 
 Wissetty already has built-in skills for writing skills, agents, commands, plans and pull request descriptions. `wissetty list skill` shows them.
+
+## Integrations
+
+Wissetty also works with external tools, through hooks and MCP servers. The [list of integrations](integrations/README.md) shows which ones have been tried. Each has a page about the setup, the security and how to turn it off.
 
 ## Install
 
@@ -87,6 +91,15 @@ For one project, copy to `.agents/skills/` or `.wissetty/skills/` in that projec
 - Refer to scripts and reference files of a skill relative to its directory.
 - Run `python3 scripts/check.py`, which needs [PyYAML](https://pypi.org/project/PyYAML/). It also runs for every pull request.
 - Sign off your commits (`git commit -s`), as in the [application repository](https://github.com/aigentist/wissetty/blob/main/CONTRIBUTING.md).
+
+For an integration with an external tool:
+
+- Put it in `integrations/<tool>/`, with a `README.md` and the configuration as `mcp.json`, `hooks.json` or both. Add it to the table in [`integrations/README.md`](integrations/README.md).
+- Run it with Wissetty yourself. The page names both versions and the date.
+- Use the same sections as the [other pages](integrations/playwright/README.md): what it does, install, configure, check that it works, security and data, turn it off.
+- Say that the tool is a separate project, and link to it. Do not add its code.
+- Never add credentials. The `headers` of an MCP server can use `{{env.NAME}}`.
+- Say under "Security and data" what the tool can access and what it sends where. The commands of a hook run without a question, and an MCP server is someone else's program or service.
 
 The [customization guide](https://github.com/aigentist/wissetty/blob/main/docs/customization.md) describes all fields of agents, commands and skills.
 

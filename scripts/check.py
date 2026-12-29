@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Check the agents, commands and skills in this repository.
+"""Check the agents, commands, skills and integrations in this repository.
 
 Usage: check.py [DIRECTORY]   (default: the repository this script is in)
 Needs PyYAML.
 """
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -82,6 +83,15 @@ def check_entry(path, expected_name, required, allowed=None):
                     yield f"unknown tool `{tool}`; if Wissetty has it, add it to scripts/check.py"
 
 
+def relative_links(path):
+    """Return the links of a Markdown file to other files, without anchors."""
+    return {
+        link.split("#")[0]
+        for link in re.findall(r"\]\(([^)\s]+)\)", path.read_text(encoding="utf-8"))
+        if not re.match(r"[a-z]+:|#", link)
+    }
+
+
 def check(root):
     """Yield (path, problem) for the whole repository."""
     entries = []
@@ -102,24 +112,35 @@ def check(root):
         for problem in check_entry(path, directory.name, ("name", "description")):
             yield path, problem
 
-    readme = root / "README.md"
-    links = {
-        link.split("#")[0]
-        for link in re.findall(r"\]\(([^)\s]+)\)", readme.read_text(encoding="utf-8"))
-        if not re.match(r"[a-z]+:|#", link)
-    }
-    for link in sorted(links):
-        if not (root / link).exists():
-            yield readme, f"links to `{link}`, which does not exist"
-    for path in entries:
-        if path.relative_to(root).as_posix() not in links:
-            yield path, "is not linked in README.md"
+    integrations = []
+    for directory in sorted(filter(Path.is_dir, (root / "integrations").iterdir())):
+        page = directory / "README.md"
+        integrations.append(page)
+        if not page.is_file():
+            yield page, "is missing"
+        for path in sorted(directory.rglob("*.json")):
+            try:
+                json.loads(path.read_bytes())
+            except ValueError as error:
+                yield path, f"invalid JSON: {error}"
+
+    for readme, listed in (
+        (root / "README.md", entries),
+        (root / "integrations" / "README.md", integrations),
+    ):
+        links = relative_links(readme)
+        for link in sorted(links):
+            if not (readme.parent / link).exists():
+                yield readme, f"links to `{link}`, which does not exist"
+        for path in listed:
+            if path.relative_to(readme.parent).as_posix() not in links:
+                yield path, f"is not linked in {readme.relative_to(root)}"
 
 
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent.parent).resolve()
     problems = [f"{path.relative_to(root)}: {problem}" for path, problem in check(root)]
-    print("\n".join(problems) or "All agents, commands and skills are valid.")
+    print("\n".join(problems) or "All agents, commands, skills and integrations are valid.")
     return 1 if problems else 0
 
 

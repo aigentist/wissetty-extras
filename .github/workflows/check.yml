@@ -23,5 +23,5 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet PyYAML==6.0.3
-      - name: Check Agents, Commands and Skills
+      - name: Check Agents, Commands, Skills and Integrations
         run: '"$RUNNER_TEMP/venv/bin/python" scripts/check.py'
